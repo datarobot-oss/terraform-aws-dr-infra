@@ -852,6 +852,7 @@ module "redis" {
   redis_engine_version     = var.redis_engine_version
   redis_node_type          = var.redis_node_type
   redis_snapshot_retention = var.redis_snapshot_retention
+  replicas_per_node_group  = var.redis_replicas_per_node_group
 
   tags = var.tags
 }

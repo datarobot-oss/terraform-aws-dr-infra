@@ -60,6 +60,12 @@ variable "redis_node_type" {
   default     = "cache.t4g.medium"
 }
 
+variable "replicas_per_node_group" {
+  description = "Number of replica nodes in the Redis node group (0-5). With multi_az, at least 1 is needed for automatic failover."
+  type        = number
+  default     = 2
+}
+
 variable "redis_snapshot_retention" {
   description = "Number of days for which ElastiCache will retain automatic cache cluster snapshots before deleting them"
   type        = number

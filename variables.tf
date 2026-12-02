@@ -850,6 +850,17 @@ variable "redis_node_type" {
   default     = "cache.t4g.medium"
 }
 
+variable "redis_replicas_per_node_group" {
+  description = "Number of Elasticache Redis replica nodes in addition to the primary. Keep at least 1 when Multi-AZ is enabled."
+  type        = number
+  default     = 2
+
+  validation {
+    condition     = var.redis_replicas_per_node_group >= 0 && var.redis_replicas_per_node_group <= 5
+    error_message = "redis_replicas_per_node_group must be between 0 and 5."
+  }
+}
+
 variable "redis_snapshot_retention" {
   description = "Number of days for which ElastiCache will retain automatic cache cluster snapshots before deleting them"
   type        = number
