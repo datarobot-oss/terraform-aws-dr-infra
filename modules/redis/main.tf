@@ -14,7 +14,7 @@ module "redis" {
   replication_group_id    = var.name
   multi_az_enabled        = var.multi_az
   num_node_groups         = 1
-  replicas_per_node_group = 2
+  replicas_per_node_group = var.replicas_per_node_group
 
   auth_token               = random_password.redis.result
   engine_version           = var.redis_engine_version
